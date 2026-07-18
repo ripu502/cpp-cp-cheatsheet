@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Competitive Programming Cheat Sheet</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Prism.js Tomorrow Night Theme for beautiful code highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            600: '#7c3aed',
+                            700: '#6d28d9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for light theme */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        pre {
+            margin: 0 !important;
+            border-radius: 0.5rem !important;
+            background: #0f172a !important; /* Premium dark background for code contrast */
+        }
+        code {
+            font-family: 'Fira Code', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace !important;
+        }
+        /* Hide scrollbars for mobile horizontal navigation */
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+
+<!-- Top Navigation & Search Header -->
+
+
+<header class="border-b border-slate-200 bg-white/95 backdrop-blur sticky top-0 z-50 px-4 py-3 md:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-sm">
+    <div class="flex items-center gap-3">
+        <div class="p-2 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg text-white font-bold text-xl tracking-wider shadow-sm">
+            C++
+        </div>
+        <div>
+            <h1 class="font-bold text-lg leading-tight text-slate-900">CP Cheat Sheet</h1>
+            <p class="text-xs text-slate-500 font-medium">Competitive Programming Reference</p>
+        </div>
+    </div>
+
+
+<!-- Search Bar -->
+<div class="relative w-full sm:max-w-xs md:max-w-md">
+    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+        <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+    </div>
+    <input type="text" id="search-input" placeholder="Search structures, functions or keywords..." 
+           class="w-full pl-9 pr-4 py-1.5 bg-slate-100 border border-slate-200 rounded-lg text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 transition-all shadow-inner" />
+</div>
+
+
+</header>
+
+
+<!-- Main Workspace Container -->
+
+
+<div class="flex flex-1 flex-col lg:flex-row">
+    <!-- Sidebar Navigation (Vertical on Desktop, Horizontal Scroll Bar on Mobile) -->
+    <aside class="w-full lg:w-64 border-b lg:border-b-0 lg:border-r border-slate-200 bg-white p-4 lg:sticky lg:top-[69px] lg:h-[calc(100vh-69px)] overflow-y-auto shrink-0 shadow-sm lg:shadow-none">
+        <div class="flex lg:flex-col gap-6 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0 scrollbar-none">
+
+
+        <div class="flex lg:flex-col gap-2 shrink-0">
+            <h3 class="hidden lg:block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Setup & Basics</h3>
+            <nav class="flex lg:flex-col gap-1">
+                <a href="#setup" class="nav-link flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+                    Template & Fast I/O
+                </a>
+                <a href="#datatypes" class="nav-link flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                    Constants & Modulo
+                </a>
+            </nav>
+        </div>
+
+        <div class="flex lg:flex-col gap-2 shrink-0">
+            <h3 class="hidden lg:block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">STL Containers</h3>
+            <nav class="flex lg:flex-col gap-1">
+                <a href="#stl-vectors" class="nav-link flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span>
+                    Vectors (1D, 2D, 3D)
+                </a>
+                <a href="#stl-queues" class="nav-link flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span>
+                    Queues & Deques
+                </a>
+                <a href="#stl-stacks" class="nav-link flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span>
+                    Stacks & Heaps
+                </a>
+                <a href="#stl-maps" class="nav-link flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span>
+                    Maps & Sets
+                </a>
+            </nav>
+        </div>
+
+        <div class="flex lg:flex-col gap-2 shrink-0">
+            <h3 class="hidden lg:block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Logic & Math</h3>
+            <nav class="flex lg:flex-col gap-1">
+                <a href="#algorithms" class="nav-link flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    Sorting & Math
+                </a>
+                <a href="#binarysearch" class="nav-link flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    Binary Search & Bounds
+                </a>
+            </nav>
+        </div>
+
+        <div class="flex lg:flex-col gap-2 shrink-0">
+            <h3 class="hidden lg:block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Structures & Methods</h3>
+            <nav class="flex lg:flex-col gap-1">
+                <a href="#linkedlist" class="nav-link flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                    Linked Lists
+                </a>
+                <a href="#passing-methods" class="nav-link flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                    Passing parameters
+                </a>
+            </nav>
+        </div>
+    </div>
+</aside>
+
+<!-- Main Cheat Sheet Body -->
+<main class="flex-1 p-4 md:p-8 space-y-8 overflow-y-auto max-w-full">
+
+    <!-- Quick Info / Hello Template Card -->
+    <section id="setup" class="cheat-card bg-white border border-slate-200 shadow-sm rounded-xl p-5 md:p-6 transition-shadow hover:shadow-md" data-tags="setup main template ios fast bits/stdc++ namespace hello world macro define ll">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <div>
+                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">Setup & Template</span>
+                <h2 class="card-title font-bold text-xl mt-2 text-slate-900">Basic Setup Template & Fast I/O</h2>
+            </div>
+            <button onclick="copyCode(this, 'code-setup')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-all select-none shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                Copy Snippet
+            </button>
+        </div>
+        <p class="text-sm text-slate-600 mb-4 leading-relaxed">Includes the master header <code>&lt;bits/stdc++.h&gt;</code>, configures high-speed asynchronous stream execution, and sets up shorthand macros for competitive programming.</p>
+
+        <div class="relative max-w-full overflow-hidden rounded-lg">
+            <pre><code id="code-setup" class="language-cpp">#include &lt;bits/stdc++.h&gt; // Imports all standard C++ libraries
+
+
+using namespace std;     // Avoids writing std:: everywhere
+
+// Macros for fast coding
+#define ll long long int // Shorthand for long long
+
+int main() {
+// Fast I/O (Unlinks C++ streams from C stdio for maximum speed)
+ios_base::sync_with_stdio(false);
+cin.tie(NULL);
+
+cout &lt;&lt; "Hello World!" &lt;&lt; "\n"; // Use "\n" over 'endl' (endl triggers costly flushing)
+return 0;
+
+
+}</code></pre>
+</div>
+</section>
+
+    <!-- Constants & Data Types -->
+    <section id="datatypes" class="cheat-card bg-white border border-slate-200 shadow-sm rounded-xl p-5 md:p-6 transition-shadow hover:shadow-md" data-tags="constants types int_max long_max ll long long mod arithmetic overflow">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <div>
+                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-sky-50 text-sky-700 border border-sky-100">Constants & Types</span>
+                <h2 class="card-title font-bold text-xl mt-2 text-slate-900">Primitive Limits & Modular Arithmetic</h2>
+            </div>
+            <button onclick="copyCode(this, 'code-datatypes')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-all select-none shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                Copy Snippet
+            </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4 text-xs font-medium">
+            <div class="p-3 bg-slate-100 border border-slate-200 rounded-lg text-slate-700">
+                <strong class="text-indigo-600">INT_MAX</strong>: ~2 &times; 10<sup>9</sup> (32-bit limit)
+            </div>
+            <div class="p-3 bg-slate-100 border border-slate-200 rounded-lg text-slate-700">
+                <strong class="text-indigo-600">LLONG_MAX</strong>: ~9 &times; 10<sup>18</sup> (64-bit limit)
+            </div>
+            <div class="p-3 bg-slate-100 border border-slate-200 rounded-lg text-slate-700">
+                <strong class="text-indigo-600">10^9+7 (MOD)</strong>: Prime value to prevent overflows
+            </div>
+        </div>
+        <div class="relative max-w-full overflow-hidden rounded-lg">
+            <pre><code id="code-datatypes" class="language-cpp">// Limits and shorthand definitions
+
+
+int max_int = INT_MAX;       // Approx: 2 * 10^9
+int min_int = INT_MIN;       // Approx: -2 * 10^9
+long long max_ll = LLONG_MAX; // Approx: 9 * 10^18
+long long min_ll = LLONG_MIN;
+
+const int MOD = 1e9 + 7;     // Standard modulo prime
+
+// Modular arithmetic wrappers to prevent code overflow
+long long safe_add(long long a, long long b) {
+return (a % MOD + b % MOD) % MOD;
+}
+
+long long safe_sub(long long a, long long b) {
+return (a % MOD - b % MOD + MOD) % MOD;
+}
+
+long long safe_mul(long long a, long long b) {
+return ((a % MOD) * (b % MOD)) % MOD;
+}</code></pre>
+</div>
+</section>
+
+    <!-- STL Vectors -->
+    <section id="stl-vectors" class="cheat-card bg-white border border-slate-200 shadow-sm rounded-xl p-5 md:p-6 transition-shadow hover:shadow-md" data-tags="stl vector vectors 1D 2D 3D matrix resize push_back pop_back size initialized zero zero-fill">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <div>
+                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-purple-50 text-purple-700 border border-purple-100">Vectors (Dynamic Arrays)</span>
+                <h2 class="card-title font-bold text-xl mt-2 text-slate-900">1D, 2D, and 3D Vectors (Zero-Filled)</h2>
+            </div>
+            <button onclick="copyCode(this, 'code-vectors')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-all select-none shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                Copy Snippet
+            </button>
+        </div>
+        <div class="relative max-w-full overflow-hidden rounded-lg">
+            <pre><code id="code-vectors" class="language-cpp">// 1D Vector operations
+
+
+vector<int> v;
+v.push_back(10); // Adds element to tail. v = {10}
+v.push_back(20); // v = {10, 20}
+int sz = v.size(); // Retrieves length: 2
+int last = v.back(); // References last item: 20
+v.pop_back(); // Trims last element. v = {10}
+
+// Initialize vector of size 10 pre-filled with zero
+vector<int> zeroes(10, 0);
+
+// --- 2D Matrix (N x M filled with 0s) ---
+int N = 5, M = 6;
+vector<vector<int>> matrix2D(N, vector<int>(M, 0));
+// Access syntax: matrix2D[row][col] = value;
+
+// --- 3D Matrix (X x Y x Z filled with 0s) ---
+int X = 3, Y = 4, Z = 5;
+vector<vector<vector<int>>> matrix3D(X, vector<vector<int>>(Y, vector<int>(Z, 0)));
+// Access syntax: matrix3D[x][y][z] = value;</code></pre>
+</div>
+</section>
+
+    <!-- STL Queues & Deques -->
+    <section id="stl-queues" class="cheat-card bg-white border border-slate-200 shadow-sm rounded-xl p-5 md:p-6 transition-shadow hover:shadow-md" data-tags="stl queue deque fifo double ended queue push pop front back size push_front pop_front push_back pop_back">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <div>
+                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-purple-50 text-purple-700 border border-purple-100">Linear Adapters</span>
+                <h2 class="card-title font-bold text-xl mt-2 text-slate-900">Queue & Deque Operations</h2>
+            </div>
+            <button onclick="copyCode(this, 'code-queues')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-all select-none shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                Copy Snippet
+            </button>
+        </div>
+        <div class="relative max-w-full overflow-hidden rounded-lg">
+            <pre><code id="code-queues" class="language-cpp">// Standard Queue (First-In, First-Out - FIFO)
+
+
+queue<int> q;
+q.push(10);           // Adds to back
+q.push(20);           // State: [10 (front), 20 (back)]
+int first = q.front(); // Accesses oldest element (10)
+q.pop();              // Removes 10 -> State: [20]
+
+// Deque (Double-Ended Queue)
+// O(1) insertion/deletion at both ends
+deque<int> dq;
+dq.push_back(100);   // [100]
+dq.push_front(50);   // [50, 100]
+dq.push_back(150);   // [50, 100, 150]
+
+int back_val = dq.back();    // Retrieves 150
+int front_val = dq.front();  // Retrieves 50
+
+dq.pop_front();  // Removes 50 -> State: [100, 150]
+dq.pop_back();   // Removes 150 -> State: [100]
+// Supports random access: dq[0] returns 100</code></pre>
+</div>
+</section>
+
+    <!-- STL Stacks & Priority Queues -->
+    <section id="stl-stacks" class="cheat-card bg-white border border-slate-200 shadow-sm rounded-xl p-5 md:p-6 transition-shadow hover:shadow-md" data-tags="stl stack priority_queue heap max_heap min_heap lifo push pop top size">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <div>
+                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-purple-50 text-purple-700 border border-purple-100">Restricted Containers</span>
+                <h2 class="card-title font-bold text-xl mt-2 text-slate-900">Stack & Priority Queue (Heaps)</h2>
+            </div>
+            <button onclick="copyCode(this, 'code-stacks')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-all select-none shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                Copy Snippet
+            </button>
+        </div>
+        <div class="relative max-w-full overflow-hidden rounded-lg">
+            <pre><code id="code-stacks" class="language-cpp">// Stack (Last-In, First-Out - LIFO)
+
+
+stack<int> st;
+st.push(5);        // [5]
+st.push(10);       // State: [5, 10 (top)]
+int tp = st.top(); // Retrieves top element (10)
+st.pop();          // Removes 10 -> State: [5]
+
+// Priority Queue (Max-Heap: Largest element on top, insertions in O(log N))
+priority_queue<int> max_heap;
+max_heap.push(5);
+max_heap.push(20);
+max_heap.push(10);
+int best = max_heap.top(); // Returns 20
+max_heap.pop();            // Removes 20
+
+// Min-Heap (Smallest element on top, insertions in O(log N))
+priority_queue<int, vector<int>, greater<int>> min_heap;
+min_heap.push(5);
+min_heap.push(20);
+min_heap.push(1);
+int smallest = min_heap.top(); // Returns 1</code></pre>
+</div>
+</section>
+
+    <!-- STL Maps & Sets -->
+    <section id="stl-maps" class="cheat-card bg-white border border-slate-200 shadow-sm rounded-xl p-5 md:p-6 transition-shadow hover:shadow-md" data-tags="stl map unordered_map set unordered_set custom_hash anti_hash custom hash collision hash-busting">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <div>
+                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-purple-50 text-purple-700 border border-purple-100">Associative Structures</span>
+                <h2 class="card-title font-bold text-xl mt-2 text-slate-900">Maps, Sets & Unordered safe hashing</h2>
+            </div>
+            <button onclick="copyCode(this, 'code-maps')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-all select-none shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                Copy Snippet
+            </button>
+        </div>
+        <div class="relative max-w-full overflow-hidden rounded-lg">
+            <pre><code id="code-maps" class="language-cpp">// 1. Pair (Binds two heterogeneous values)
+
+
+pair<int, string> p = {1, "apple"};
+int key = p.first;
+string val = p.second;
+
+// 2. Set (Maintains sorted, distinct items. O(log N) lookup)
+set<int> s;
+s.insert(10);
+s.insert(10); // Ignored automatically
+if (s.count(10)) { /* Key verification */ }
+
+// 3. Map (Sorted key-value mapping. O(log N) lookup)
+map<int, string> m;
+m[1] = "hello";
+
+// 4. Unordered Map (Hash-table structure. Average O(1) lookup)
+unordered_map<int, int> umap;
+umap[42] = 100;
+
+// IMPORTANT: Custom Anti-Hash functor for unordered_map
+// Protects unordered_map from O(N^2) malicious tests (hash collisions) on platforms like Codeforces
+struct custom_hash {
+static uint64_t splitmix64(uint64_t x) {
+x += 0x9e3779b97f4a7c15;
+x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9;
+x = (x ^ (x >> 27)) * 0x94d049bb133111eb;
+return x ^ (x >> 31);
+}
+size_t operator()(uint64_t x) const {
+static const uint64_t FIXED_RANDOM = chrono::steady_clock::now().time_since_epoch().count();
+return splitmix64(x + FIXED_RANDOM);
+}
+};
+unordered_map<long long, int, custom_hash> safe_map;</code></pre>
+</div>
+</section>
+
+    <!-- Sorting & Math Algorithms -->
+    <section id="algorithms" class="cheat-card bg-white border border-slate-200 shadow-sm rounded-xl p-5 md:p-6 transition-shadow hover:shadow-md" data-tags="algorithms std sort sorting reverse custom comparator lambda function min max gcd builtin gcd math popcount bits">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <div>
+                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">Algorithms & Math</span>
+                <h2 class="card-title font-bold text-xl mt-2 text-slate-900">Utility Math & Sorting Comparators</h2>
+            </div>
+            <button onclick="copyCode(this, 'code-algorithms')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-all select-none shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                Copy Snippet
+            </button>
+        </div>
+        <div class="relative max-w-full overflow-hidden rounded-lg">
+            <pre><code id="code-algorithms" class="language-cpp">vector&lt;int&gt; arr = {4, 1, 9, 3};
+
+
+// --- SORTING ---
+// Ascending Sort: {1, 3, 4, 9}
+sort(arr.begin(), arr.end());
+
+// Descending Sort
+sort(arr.rbegin(), arr.rend());
+
+// Custom Comparator (Lambda inline)
+sort(arr.begin(), arr.end(), [](int x, int y) {
+return x > y; // Descending rule
+});
+
+// --- MATH ---
+int maximum = max(10, 20); // 20
+int minimum = min(10, 20); // 10
+int greatest_common_divisor = std::gcd(12, 18); // 6 (Requires C++17)
+
+// --- BITWISE BUILT-INS (Translated directly to assembly instructions) ---
+int set_bits = __builtin_popcount(15);        // Popcount of 32-bit integer (15 = 1111) -> 4
+int set_bits_ll = __builtin_popcountll(15LL); // Popcount for 64-bit variables
+int lead_zeros = __builtin_clz(16);           // Count leading zeros of a 32-bit int</code></pre>
+</div>
+</section>
+
+    <!-- Binary Search & Bounds -->
+    <section id="binarysearch" class="cheat-card bg-white border border-slate-200 shadow-sm rounded-xl p-5 md:p-6 transition-shadow hover:shadow-md" data-tags="binary_search binary search lower_bound upper_bound bounds indexing iterator indices sorted">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <div>
+                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">Binary Search & Bounds</span>
+                <h2 class="card-title font-bold text-xl mt-2 text-slate-900">Efficient Sorted Searching</h2>
+            </div>
+            <button onclick="copyCode(this, 'code-binarysearch')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-all select-none shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                Copy Snippet
+            </button>
+        </div>
+        <div class="p-3 bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium rounded-lg mb-4 shadow-inner">
+            <strong>CRITICAL REQUIREMENT:</strong> The container must be strictly sorted! If it's not sorted, searches yield undefined results.
+        </div>
+        <div class="relative max-w-full overflow-hidden rounded-lg">
+            <pre><code id="code-binarysearch" class="language-cpp">vector&lt;int&gt; v = {10, 20, 30, 30, 30, 40, 50};
+
+
+// 1. binary_search (Returns boolean check of existence)
+bool found = binary_search(v.begin(), v.end(), 30); // true
+
+// 2. lower_bound (Returns iterator to the FIRST element >= target)
+auto lb = lower_bound(v.begin(), v.end(), 30);
+int lb_idx = lb - v.begin(); // Subtract base iterator to fetch index -> 2
+
+// 3. upper_bound (Returns iterator to the FIRST element > target)
+auto ub = upper_bound(v.begin(), v.end(), 30);
+int ub_idx = ub - v.begin(); // Subtract base iterator to fetch index -> 5
+
+// Frequency trick: occurrences of '30' = (ub - lb) -> 3</code></pre>
+</div>
+</section>
+
+    <!-- Linked Lists -->
+    <section id="linkedlist" class="cheat-card bg-white border border-slate-200 shadow-sm rounded-xl p-5 md:p-6 transition-shadow hover:shadow-md" data-tags="linkedlist link list struct class constructor classhead traversal pointer deletion memory head insert">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <div>
+                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-rose-50 text-rose-700 border border-rose-100">Linked Lists</span>
+                <h2 class="card-title font-bold text-xl mt-2 text-slate-900">Custom Nodes (Struct vs. Class)</h2>
+            </div>
+            <button onclick="copyCode(this, 'code-linkedlist')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-all select-none shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                Copy Snippet
+            </button>
+        </div>
+        <div class="relative max-w-full overflow-hidden rounded-lg">
+            <pre><code id="code-linkedlist" class="language-cpp">// --- 1. Struct Implementation (Common in CP because fields are public by default) ---
+
+
+struct ListNode {
+int val;
+ListNode* next;
+// Quick Constructor
+ListNode(int x) : val(x), next(nullptr) {}
+};
+
+// --- 2. Class Implementation (Standard Object-Oriented style) ---
+class ClassNode {
+public:
+int val;
+ClassNode* next;
+ClassNode(int x) {
+val = x;
+next = nullptr;
+}
+};
+
+// --- BASIC OPERATIONS DEMONSTRATION ---
+void runListDemo() {
+// Instantiation
+ListNode* head = new ListNode(1);
+head->next = new ListNode(2);
+
+// Iterative Traversal
+ListNode* curr = head;
+while(curr != nullptr) {
+    cout &lt;&lt; curr-&gt;val &lt;&lt; " ";
+    curr = curr-&gt;next;
+}
+
+// Manual Deallocation (Memory Cleanup)
+curr = head;
+while(curr != nullptr) {
+    ListNode* next_node = curr-&gt;next;
+    delete curr; // Free memory of active pointer
+    curr = next_node;
+}
+
+
+}</code></pre>
+</div>
+</section>
+
+    <!-- Passing to Submethods -->
+    <section id="passing-methods" class="cheat-card bg-white border border-slate-200 shadow-sm rounded-xl p-5 md:p-6 transition-shadow hover:shadow-md" data-tags="passing data types passing submethods reference const reference pointer tle pointers passing link list">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+            <div>
+                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-rose-50 text-rose-700 border border-rose-100">Data Passing</span>
+                <h2 class="card-title font-bold text-xl mt-2 text-slate-900">Passing Variables to Functions (Prevent TLE)</h2>
+            </div>
+            <button onclick="copyCode(this, 'code-passing')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-600 transition-all select-none shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                Copy Snippet
+            </button>
+        </div>
+        <div class="p-3 bg-red-50 border border-red-200 text-red-800 text-xs font-medium rounded-lg mb-4 shadow-inner">
+            <strong>TLE DANGER:</strong> Passing containers (vectors, maps, sets) by value copies the entire memory space (O(N) operations), often causing <strong>Time Limit Exceeded (TLE)</strong>! Pass by reference instead.
+        </div>
+        <div class="relative max-w-full overflow-hidden rounded-lg">
+            <pre><code id="code-passing" class="language-cpp">// 1. Pass by mutable reference (&) to directly alter external structures
+
+
+void modifyVector(vector<int>& v, map<int, int>& hashmap) {
+v.push_back(42);       // Modifies original vector
+hashmap[1] = 100;      // Modifies original map
+}
+
+// 2. Pass by 'const reference' for read-only safety with O(1) memory overhead
+void printHugeMatrix(const vector<vector<int>>& matrix) {
+// matrix[0][0] = 5; // Compilation error! Read-only
+cout << matrix.size() << "\n";
+}
+
+// 3. Pass Linked List using simple pointer (copies pointer address, not the structure)
+void traverseList(ListNode* head) {
+ListNode* curr = head;
+while (curr != nullptr) {
+curr = curr->next;
+}
+}
+
+// 4. Updating the parent pointer itself requires pointer by reference
+void pushToHead(ListNode*& head, int value) {
+ListNode* new_head = new ListNode(value);
+new_head->next = head;
+head = new_head; // Directly updates parent's head reference
+}</code></pre>
+</div>
+</section>
+
+</main>
+
+
+</div>
+
+
+<!-- Script imports for highlighting and copy operations -->
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+
+
+<script>
+    // Copy Code Functionality
+    function copyCode(button, codeId) {
+        const codeElement = document.getElementById(codeId);
+        const textToCopy = codeElement.textContent;
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const originalHTML = button.innerHTML;
+            button.innerHTML = `
+                <svg class="w-4 h-4 text-emerald-600 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                <span class="text-emerald-600 font-semibold">Copied!</span>
+            `;
+            button.classList.add('border-emerald-300', 'bg-emerald-50');
+            setTimeout(() => {
+                button.innerHTML = originalHTML;
+                button.classList.remove('border-emerald-300', 'bg-emerald-50');
+            }, 2000);
+        }).catch(err => {
+            console.error('Failed to copy code block: ', err);
+        });
+    }
+
+    // Live Search Filtering Functionality
+    document.getElementById('search-input').addEventListener('input', function(e) {
+        const query = e.target.value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.cheat-card');
+
+        cards.forEach(card => {
+            const title = card.querySelector('.card-title').textContent.toLowerCase();
+            const tags = card.getAttribute('data-tags').toLowerCase();
+
+            if (title.includes(query) || tags.includes(query) || query === "") {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+
+    // Highlight Active Link on Sidebar
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.forEach(l => l.classList.remove('bg-slate-100', 'text-slate-900', 'font-medium'));
+            link.classList.add('bg-slate-100', 'text-slate-900', 'font-medium');
+        });
+    });
+</script>
+
+
+</body>
+</html>
